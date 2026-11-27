@@ -6,10 +6,10 @@
 
 | Nome | R.A. |
 |------|------|
-| _Nome 1_ | _RA 1_ |
-| _Nome 2_ | _RA 2_ |
-| _Nome 3_ | _RA 3_ |
-| _Nome 4_ | _RA 4_ |
+| Guilherme Rodrigues Felix | 1324846 |
+| Bernardo Affonso Rodrigues | 2025115818 |
+| Guilherme Souza | 1691678 |
+| Isabella tessarin | 1757061 |
 
 **Desafio escolhido:** 5 · Detectar fraude no cartão
 
