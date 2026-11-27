@@ -43,19 +43,19 @@
 
 ## Desempenho
 
-> ⚠️ Preencham com os números reais do `treinar.py`.
+Medido no conjunto de teste (56.962 transações, 98 fraudes), aberto uma única vez. Melhor rede: 64 neurônios; limiar de alerta 0,981, escolhido na validação.
 
-Medido no conjunto de teste, aberto uma única vez:
+| Métrica | Rede neural (limiar 0,981) | Baseline (regressão logística, limiar 0,5) |
+|---------|----------------------------|--------------------------------------------|
+| Recall | 0,816 (82%) | 0,918 (92%) |
+| Precisão | 0,714 (71%) | 0,062 (6%) |
+| AUC-PR | 0,693 | – |
 
-| Métrica | Rede neural | Baseline (regressão logística) |
-|---------|-------------|--------------------------------|
-| Recall | _ | _ |
-| Precisão | _ | _ |
-| AUC-PR | _ | – |
+Matriz de confusão (rede, teste): TN = 56.832, FP = 32, FN = 18, TP = 80
 
-Matriz de confusão: _TN = _, FP = _, FN = _, TP = _
+**Em linguagem de negócio:** _"De cada 100 fraudes, a rede pegou 82; a cada 100 alertas, 71 eram fraude de verdade."_
 
-**Em linguagem de negócio:** _"De cada 100 fraudes, a rede pegou __; a cada 100 alertas, __ eram fraude de verdade."_
+A logística pega mais fraudes (92%), mas só 6 em cada 100 alertas dela são fraude: para os analistas, seriam cerca de 1.400 alertas para achar 90 fraudes, contra 112 alertas da rede para achar 80.
 
 A **acurácia não é usada**: um modelo que nunca aponta fraude já teria cerca de 99,8%.
 
