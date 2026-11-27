@@ -103,7 +103,13 @@ A AUC-PR de validação foi a mais alta logo na 2ª época (≈0,70) e depois ca
 
 Tela em Streamlit: o usuário escolhe uma transação de exemplo, vê a probabilidade de fraude e o veredito (alerta ou liberada) e ajusta o limiar de alerta. Há uma aba com o desempenho no teste.
 
-![Print da tela](docs/print_app.png)
+**Analisar transação:** uma fraude real do conjunto de teste recebe 100% de probabilidade e é encaminhada para revisão humana.
+
+![Tela de análise de transação](docs/print_app1.png)
+
+**Desempenho no teste:** recall, precisão, AUC-PR e matriz de confusão da rede, com a comparação com a regressão logística.
+
+![Tela de desempenho no teste](docs/print_app2.png)
 
 > Como `V1`–`V28` são anônimas, ninguém digita uma transação à mão: a tela usa exemplos do conjunto de teste.
 
