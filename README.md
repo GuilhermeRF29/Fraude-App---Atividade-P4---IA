@@ -9,7 +9,7 @@
 | Guilherme Rodrigues Felix | 1324846 |
 | Bernardo Affonso Rodrigues | 2025115818 |
 | Guilherme Souza | 1691678 |
-| Isabella tessarin | 1757061 |
+| Isabella Tessarin | 1757061 |
 
 **Desafio escolhido:** 5 · Detectar fraude no cartão
 
