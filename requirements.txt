@@ -1,0 +1,8 @@
+keras>=3.0
+tensorflow>=2.16
+pandas
+numpy
+scikit-learn
+joblib
+streamlit
+matplotlib

@@ -1,0 +1,113 @@
+# 💳 NeuroStartup · Detector de Fraude em Cartão
+
+> Uma rede neural que avalia transações de cartão e manda para revisão humana as suspeitas de fraude.
+
+## 👥 Integrantes
+
+| Nome | R.A. |
+|------|------|
+| _Nome 1_ | _RA 1_ |
+| _Nome 2_ | _RA 2_ |
+| _Nome 3_ | _RA 3_ |
+| _Nome 4_ | _RA 4_ |
+
+**Desafio escolhido:** 5 · Detectar fraude no cartão
+
+## 🎯 O problema e o "cliente"
+
+O cliente é o time de prevenção a fraudes de um banco ou fintech (como Nubank ou PicPay). Ele recebe milhões de transações e só consegue revisar à mão uma pequena parte. A rede ajuda a decidir **quais transações revisar primeiro**.
+
+O desafio é que só **0,17%** das compras são fraude (492 em 284.807). Um modelo que diz "nunca é fraude" acerta 99,8% e não serve para nada. Por isso medimos **recall** (quantas fraudes a rede pegou) e **precisão** (quantos alertas eram fraude de verdade), não a acurácia.
+
+## 📊 Dados
+
+[Credit Card Fraud Detection (Kaggle)](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud): transações de cartões europeus em 2 dias de 2013. As colunas `V1` a `V28` são anônimas (resultado de PCA); `Time` e `Amount` são originais; `Class` é a resposta (1 = fraude).
+
+> O arquivo `creditcard.csv` **não** está no repositório (é grande). Baixe pelo link acima e coloque na raiz do projeto.
+
+## 🗂️ Estrutura
+
+| Arquivo | O que é |
+|---------|---------|
+| `notebook.ipynb` | Notebook rodado: dados, gráficos, baseline, redes, curvas e teste |
+| `treinar.py` | Mesmo pipeline em script; gera os arquivos do produto |
+| `app.py` | Tela do produto (Streamlit) |
+| `experimentos.csv` | Registro das redes testadas (validação) |
+| `MODEL_CARD.md` | Ficha do modelo, com limites e "não usar para" |
+
+## ▶️ Como rodar
+
+```bash
+pip install -r requirements.txt
+# coloque creditcard.csv nesta pasta
+python treinar.py          # treina e salva modelo.keras, escala.joblib, config.json, exemplos.csv
+streamlit run app.py       # abre a tela no navegador
+```
+
+Nenhuma senha ou chave de API é usada no projeto.
+
+## 🔬 Metodologia
+
+1. **Divisão estratificada:** 60% treino, 20% validação, 20% teste (o "cofre"), mantendo a proporção de fraudes em cada parte.
+2. **Escala:** `StandardScaler` ajustado só no treino.
+3. **Baselines:** `DummyClassifier` (nunca é fraude) e `LogisticRegression(class_weight="balanced")`.
+4. **Redes Keras:** 3 arquiteturas (16, 32 e 64 neurônios), com `Dropout`, `class_weight` para o desbalanceamento e early stopping monitorando `val_auc_pr`.
+5. **Limiar:** escolhido na **validação** (maximiza F1), nunca no teste.
+6. **Cofre:** o teste foi aberto **uma única vez**, com a melhor rede.
+
+## 📈 Resultados
+
+> ⚠️ Preencham com os números reais que o `treinar.py` imprimiu.
+
+**Validação (`experimentos.csv`)**
+
+| Modelo | Recall | Precisão | AUC-PR |
+|--------|--------|----------|--------|
+| Dummy (nunca é fraude) | 0 | – | – |
+| Regressão logística | _ | _ | _ |
+| Rede 16 neurônios | _ | _ | _ |
+| Rede 32 neurônios | _ | _ | _ |
+| Rede 64 neurônios | _ | _ | _ |
+
+**Teste (aberto uma vez):** melhor rede = _N_ neurônios, limiar = _0,XX_.
+
+| Modelo | Recall | Precisão | AUC-PR |
+|--------|--------|----------|--------|
+| Regressão logística | _ | _ | _ |
+| Rede neural | _ | _ | _ |
+
+**Matriz de confusão (teste):** _TN = _, FP = _, FN = _, TP = _
+
+**💬 Frase de negócio:** _"De cada 100 fraudes, a rede pegou __; a cada 100 alertas, __ eram fraude de verdade."_
+
+**Gráficos e curvas:** _inserir `grafico1.png`, `grafico2.png` e `curvas.png`, cada um com uma frase de conclusão._
+
+## 🖥️ O produto
+
+Tela em Streamlit: o usuário escolhe uma transação de exemplo, vê a probabilidade de fraude e o veredito (alerta ou liberada) e ajusta o limiar de alerta. Há uma aba com o desempenho no teste.
+
+![Print da tela](docs/print_app.png)
+
+> Como `V1`–`V28` são anônimas, ninguém digita uma transação à mão: a tela usa exemplos do conjunto de teste.
+
+## ⚠️ Limitações
+
+- Dados de 2013, cartões europeus, apenas 2 dias: o modelo não generaliza para outros países ou épocas.
+- Só 492 fraudes no total: poucos exemplos, então as métricas variam bastante.
+- Os alertas são para **revisão humana**, não para bloqueio automático.
+
+Detalhes no [MODEL_CARD.md](MODEL_CARD.md).
+
+## 🤖 Declaração de uso de IA
+
+> ⚠️ Ajustem para refletir o que o grupo realmente fez.
+
+Usamos o **Claude (Anthropic)** para:
+- gerar a primeira versão dos scripts `treinar.py` e `app.py`;
+- redigir o rascunho do README e do MODEL_CARD.
+
+O grupo revisou, executou e adaptou todo o código, e sabe explicar cada parte do projeto. Os resultados e as conclusões vêm da execução do nosso próprio treino.
+
+## 📜 Créditos
+
+Dataset: Machine Learning Group, ULB (Université Libre de Bruxelles) e Worldline, via Kaggle.
