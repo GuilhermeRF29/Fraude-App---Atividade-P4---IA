@@ -77,6 +77,8 @@ Nenhuma senha ou chave de API é usada no projeto.
 
 **Matriz de confusão (teste):** TN = 56.832, FP = 32, FN = 18, TP = 80
 
+![Matriz de confusão](docs/matriz_confusao.png)
+
 **💬 Frase de negócio:** _"De cada 100 fraudes, a rede pegou 82; a cada 100 alertas, 71 eram fraude de verdade."_
 
 **Gráfico 1 — Transações por classe**
