@@ -58,28 +58,26 @@ Nenhuma senha ou chave de API é usada no projeto.
 
 ## 📈 Resultados
 
-> ⚠️ Preencham com os números reais que o `treinar.py` imprimiu.
-
-**Validação (`experimentos.csv`)**
+**Validação (`experimentos.csv`)** — limiar padrão 0,5
 
 | Modelo | Recall | Precisão | AUC-PR |
 |--------|--------|----------|--------|
 | Dummy (nunca é fraude) | 0 | – | – |
-| Regressão logística | _ | _ | _ |
-| Rede 16 neurônios | _ | _ | _ |
-| Rede 32 neurônios | _ | _ | _ |
-| Rede 64 neurônios | _ | _ | _ |
+| Regressão logística | 0,899 | 0,060 | 0,681 |
+| Rede 16 neurônios | 0,849 | 0,064 | 0,686 |
+| Rede 32 neurônios | 0,869 | 0,098 | 0,679 |
+| **Rede 64 neurônios** | **0,849** | **0,066** | **0,688** |
 
-**Teste (aberto uma vez):** melhor rede = _N_ neurônios, limiar = _0,XX_.
+**Teste (aberto uma vez):** melhor rede = 64 neurônios (maior AUC-PR na validação), limiar = 0,981 (maximiza F1 na validação).
 
 | Modelo | Recall | Precisão | AUC-PR |
 |--------|--------|----------|--------|
-| Regressão logística | _ | _ | _ |
-| Rede neural | _ | _ | _ |
+| Regressão logística (limiar 0,5) | 0,918 | 0,062 | – |
+| Rede neural (limiar 0,981) | 0,816 | 0,714 | 0,693 |
 
-**Matriz de confusão (teste):** _TN = _, FP = _, FN = _, TP = _
+**Matriz de confusão (teste):** TN = 56.832, FP = 32, FN = 18, TP = 80
 
-**💬 Frase de negócio:** _"De cada 100 fraudes, a rede pegou __; a cada 100 alertas, __ eram fraude de verdade."_
+**💬 Frase de negócio:** _"De cada 100 fraudes, a rede pegou 82; a cada 100 alertas, 71 eram fraude de verdade."_
 
 **Gráficos e curvas:** _inserir `grafico1.png`, `grafico2.png` e `curvas.png`, cada um com uma frase de conclusão._
 
