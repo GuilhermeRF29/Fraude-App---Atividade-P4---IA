@@ -79,7 +79,23 @@ Nenhuma senha ou chave de API é usada no projeto.
 
 **💬 Frase de negócio:** _"De cada 100 fraudes, a rede pegou 82; a cada 100 alertas, 71 eram fraude de verdade."_
 
-**Gráficos e curvas:** _inserir `grafico1.png`, `grafico2.png` e `curvas.png`, cada um com uma frase de conclusão._
+**Gráfico 1 — Transações por classe**
+
+![Transações por classe](docs/grafico1.png)
+
+A fraude é raríssima (cerca de 0,17%). Por isso a acurácia engana: um modelo que diz "nunca é fraude" acerta 99,8% e não pega nenhuma fraude.
+
+**Gráfico 2 — Valor da compra: normal × fraude**
+
+![Valor da compra](docs/grafico2.png)
+
+_(conclusão: escrever depois de ver o gráfico)_
+
+**Curvas de treino da melhor rede (64 neurônios)**
+
+![Curvas de treino](docs/curvas.png)
+
+A AUC-PR de validação foi a mais alta logo na 2ª época (≈0,70) e depois caiu, enquanto a perda de treino continuou diminuindo: sinal de que a rede começava a decorar o treino (overfitting). O early stopping parou na 12ª época e voltou para os pesos da 2ª. Na validação, a rede (AUC-PR 0,688) ficou ligeiramente acima da regressão logística (0,681).
 
 ## 🖥️ O produto
 
