@@ -10,6 +10,7 @@
 | Bernardo Affonso Rodrigues | 2025115818 |
 | Guilherme Souza | 1691678 |
 | Isabella Tessarin | 1757061 |
+| Daniel Barbosa Alves | 1845274 |
 
 **Desafio escolhido:** 5 · Detectar fraude no cartão
 
